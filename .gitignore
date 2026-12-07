@@ -1,0 +1,63 @@
+# =============================================================================
+# Contextual RAG — Root .gitignore
+# =============================================================================
+
+# --- Environment & Secrets ---------------------------------------------------
+.env
+.env.*
+!.env.example
+*.env.local
+*.pem
+*.key
+
+# --- Python / FastAPI / Backend ----------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+htmlcov/
+.coverage
+*.cover
+coverage.xml
+
+# --- Node / Vite / React Frontends -------------------------------------------
+node_modules/
+dist/
+dist-ssr/
+*.tsbuildinfo
+*.local
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Uploaded Files & Runtime Scratch ----------------------------------------
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/testing.py
+
+# --- Docker / Infra Data -----------------------------------------------------
+postgres_data/
+ollama_data/
+
+# --- IDE & OS ----------------------------------------------------------------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.suo

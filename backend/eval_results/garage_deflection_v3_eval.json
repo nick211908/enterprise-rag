@@ -1,0 +1,213 @@
+{
+  "benchmark_id": "garage_deflection_v3_eval",
+  "dataset": "AmazonScience/GaRAGe",
+  "evaluated_at": "2026-12-07T11:57:59.857472+00:00",
+  "total_dataset_questions": 2366,
+  "sample_count": 100,
+  "unanswerable_count": 105,
+  "indexed_passages": 3055,
+  "top_k": 5,
+  "contextualized": false,
+  "embed_model": "all-MiniLM-L6-v2",
+  "embed_dimension": 384,
+  "reranker_model": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+  "llm_model": "nvidia/nemotron-3.5-bolt-e4b",
+  "llm_calls": 405,
+  "llm_prompt_tokens": 309336,
+  "llm_completion_tokens": 23903,
+  "llm_cost_usd": 0.1215,
+  "embed_time_sec": 60.76,
+  "modes": [
+    {
+      "mode": "dense",
+      "hit_rate_at_k": 0.99,
+      "recall_at_k": 0.4164,
+      "mrr": 0.9583,
+      "ndcg_at_k": 0.8748,
+      "answer_hit_rate_at_k": 0.91,
+      "answer_recall_at_k": 0.4915,
+      "answer_mrr": 0.7262,
+      "distractor_rate": 0.172,
+      "avg_latency_ms": 60.99,
+      "p95_latency_ms": 75.68
+    },
+    {
+      "mode": "sparse",
+      "hit_rate_at_k": 0.99,
+      "recall_at_k": 0.3893,
+      "mrr": 0.9262,
+      "ndcg_at_k": 0.8246,
+      "answer_hit_rate_at_k": 0.9,
+      "answer_recall_at_k": 0.4597,
+      "answer_mrr": 0.684,
+      "distractor_rate": 0.214,
+      "avg_latency_ms": 23.11,
+      "p95_latency_ms": 35.6
+    },
+    {
+      "mode": "hybrid",
+      "hit_rate_at_k": 0.99,
+      "recall_at_k": 0.4164,
+      "mrr": 0.9392,
+      "ndcg_at_k": 0.8656,
+      "answer_hit_rate_at_k": 0.91,
+      "answer_recall_at_k": 0.4915,
+      "answer_mrr": 0.722,
+      "distractor_rate": 0.172,
+      "avg_latency_ms": 91.56,
+      "p95_latency_ms": 109.8
+    },
+    {
+      "mode": "hybrid+rerank",
+      "hit_rate_at_k": 0.98,
+      "recall_at_k": 0.4268,
+      "mrr": 0.93,
+      "ndcg_at_k": 0.8732,
+      "answer_hit_rate_at_k": 0.93,
+      "answer_recall_at_k": 0.503,
+      "answer_mrr": 0.7353,
+      "distractor_rate": 0.16,
+      "avg_latency_ms": 794.25,
+      "p95_latency_ms": 1502.07
+    }
+  ],
+  "raw_modes": null,
+  "rag_metrics": {
+    "evaluated_queries": 205,
+    "answerable_queries": 100,
+    "unanswerable_queries": 105,
+    "error_count": 0,
+    "citation_precision": 0.8168,
+    "citation_recall": 0.756,
+    "attribution_f1": 0.7522,
+    "deflection_rate": 0.7714,
+    "false_abstention_rate": 0.09,
+    "avg_faithfulness": 0.967,
+    "avg_raf_correctness": 0.7985,
+    "avg_e2e_latency_ms": 2236.59
+  },
+  "slices_by_tag": [
+    {
+      "slice": "web",
+      "count": 68,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.4081,
+      "mrr": 0.9755,
+      "answer_recall_at_k": 0.4831,
+      "distractor_rate": 0.1,
+      "avg_latency_ms": 737.75
+    },
+    {
+      "slice": "sec",
+      "count": 12,
+      "hit_rate_at_k": 0.8333,
+      "recall_at_k": 0.4663,
+      "mrr": 0.7361,
+      "answer_recall_at_k": 0.3944,
+      "distractor_rate": 0.3333,
+      "avg_latency_ms": 812.57
+    },
+    {
+      "slice": "arxiv",
+      "count": 8,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.3906,
+      "mrr": 0.9375,
+      "answer_recall_at_k": 0.6417,
+      "distractor_rate": 0.125,
+      "avg_latency_ms": 1004.96
+    },
+    {
+      "slice": "enron",
+      "count": 7,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.5198,
+      "mrr": 0.9286,
+      "answer_recall_at_k": 0.6763,
+      "distractor_rate": 0.2857,
+      "avg_latency_ms": 1113.06
+    },
+    {
+      "slice": "devops",
+      "count": 5,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.514,
+      "mrr": 0.7667,
+      "answer_recall_at_k": 0.57,
+      "distractor_rate": 0.44,
+      "avg_latency_ms": 735.23
+    }
+  ],
+  "slices_by_complexity": [
+    {
+      "slice": "Multi-hop",
+      "count": 32,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.4512,
+      "mrr": 0.9479,
+      "answer_recall_at_k": 0.577,
+      "distractor_rate": 0.1812,
+      "avg_latency_ms": 761.42
+    },
+    {
+      "slice": "Post-processing heavy",
+      "count": 31,
+      "hit_rate_at_k": 0.9677,
+      "recall_at_k": 0.4385,
+      "mrr": 0.8978,
+      "answer_recall_at_k": 0.507,
+      "distractor_rate": 0.1871,
+      "avg_latency_ms": 790.57
+    },
+    {
+      "slice": "Comparison",
+      "count": 15,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.3501,
+      "mrr": 1.0,
+      "answer_recall_at_k": 0.3491,
+      "distractor_rate": 0.0933,
+      "avg_latency_ms": 839.58
+    },
+    {
+      "slice": "Set",
+      "count": 14,
+      "hit_rate_at_k": 0.9286,
+      "recall_at_k": 0.3867,
+      "mrr": 0.8929,
+      "answer_recall_at_k": 0.4786,
+      "distractor_rate": 0.1429,
+      "avg_latency_ms": 877.32
+    },
+    {
+      "slice": "Simple w. condition",
+      "count": 5,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.4833,
+      "mrr": 1.0,
+      "answer_recall_at_k": 0.5075,
+      "distractor_rate": 0.08,
+      "avg_latency_ms": 748.74
+    },
+    {
+      "slice": "Aggregation",
+      "count": 2,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.6167,
+      "mrr": 0.6667,
+      "answer_recall_at_k": 0.7,
+      "distractor_rate": 0.3,
+      "avg_latency_ms": 477.43
+    },
+    {
+      "slice": "Simple",
+      "count": 1,
+      "hit_rate_at_k": 1.0,
+      "recall_at_k": 0.3333,
+      "mrr": 1.0,
+      "answer_recall_at_k": 0.25,
+      "distractor_rate": 0.0,
+      "avg_latency_ms": 977.4
+    }
+  ]
+}

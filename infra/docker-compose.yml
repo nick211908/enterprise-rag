@@ -1,0 +1,136 @@
+version: "3.9"
+
+services:
+  # --------------------------------------------------------------------------
+  # Ollama — local LLM + embedding inference
+  # All model data persisted in the ollama_data volume.
+  # --------------------------------------------------------------------------
+  ollama:
+    image: ollama/ollama:latest
+    container_name: rag_ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    # ---- GPU support (uncomment if you have NVIDIA GPU) ----
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: all
+    #           capabilities: [gpu]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  # --------------------------------------------------------------------------
+  # Ollama model init — pulls required models once on first run
+  # --------------------------------------------------------------------------
+  ollama-init:
+    image: ollama/ollama:latest
+    container_name: rag_ollama_init
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: >
+      sh -c "
+        echo 'Pulling nomic-embed-text...' &&
+        ollama pull nomic-embed-text &&
+        echo 'Pulling llama3.1:8b...' &&
+        ollama pull llama3.1:8b &&
+        echo 'All models ready.'
+      "
+    restart: "no"
+
+  # --------------------------------------------------------------------------
+  # Redis — query result caching (Phase 16)
+  # --------------------------------------------------------------------------
+  redis:
+    image: redis:7-alpine
+    container_name: rag_redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # --------------------------------------------------------------------------
+  # PostgreSQL + pgvector — local vector & metadata store
+  # Uses a Docker named volume inside WSL2 (never bind-mount Windows NTFS).
+  # Mapped to host port 5433 so it never conflicts with native Windows PG (5432).
+  # --------------------------------------------------------------------------
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: rag_postgres
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: rag_local_password
+      POSTGRES_DB: contextual_rag
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rag -d contextual_rag"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # --------------------------------------------------------------------------
+  # Backend — FastAPI application
+  # --------------------------------------------------------------------------
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: rag_backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ollama:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    env_file:
+      - ./backend/.env
+    environment:
+      # Override host URLs to use Docker service names
+      DATABASE_URL: postgresql+asyncpg://rag:rag_local_password@postgres:5432/contextual_rag
+      OLLAMA_BASE_URL: http://ollama:11434
+      REDIS_URL: redis://redis:6379
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app          # live-reload in dev (remove in prod)
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    restart: unless-stopped
+
+  # --------------------------------------------------------------------------
+  # Frontend — React (Vite) — scaffolded in Phase 13
+  # --------------------------------------------------------------------------
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: rag_frontend
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - backend
+  #   restart: unless-stopped
+
+volumes:
+  postgres_data:
+    name: rag_postgres_data      # named WSL2/Docker volume for fast pgvector I/O
+  ollama_data:
+    name: rag_ollama_models    # named volume so models persist across rebuilds
